@@ -137,6 +137,21 @@ header.bar {
   z-index: 2;
   top: 0;
 }
+/* Frosted glass: the page blurs away under the header instead of being cut off.
+   Stays solid where blur is missing or the reader asked for less transparency. */
+@media not (prefers-reduced-transparency: reduce) {
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    header.bar {
+      background: rgb(255 255 255 / 0.74);
+      -webkit-backdrop-filter: blur(20px) saturate(1.8);
+      backdrop-filter: blur(20px) saturate(1.8);
+    }
+  }
+}
+/* Blue text would get lost over the blue sections, the underline is enough */
+header.bar nav a:hover {
+  color: inherit;
+}
 .bar .name {
   font-weight: 600;
 }
