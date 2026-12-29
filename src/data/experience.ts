@@ -7,6 +7,12 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
+    role: 'Staff IT Agentic AI',
+    company: 'PT Tirtamakmur Wisesa Abadi',
+    period: 'Sep 2026 - Present',
+    detail: 'Internal tooling and automation for a water treatment company: maintenance reports, spare parts and technician schedules, plus the website, ERP rollout and IT support.',
+  },
+  {
     role: 'Fullstack Developer Intern',
     company: 'Unicorn Food and Services',
     period: 'Mar 2026 - Aug 2026',
