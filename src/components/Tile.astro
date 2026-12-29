@@ -1,0 +1,17 @@
+---
+import Glyph from './Glyph.astro';
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<a class="tile" href={`/work/${project.slug}/`}>
+  <span class="art" style={`view-transition-name: ${project.slug}`}>
+    <Glyph name={project.glyph} />
+  </span>
+  <h3 style={`view-transition-name: ${project.slug}-title`}>{project.title}</h3>
+  <p>{project.summary}</p>
+</a>

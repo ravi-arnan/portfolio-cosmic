@@ -1,0 +1,44 @@
+---
+import '../../styles/blog.css';
+import { render } from 'astro:content';
+import { getImage, Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { formatDate, posts, type Post } from '../../data/posts';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, older: posts[i + 1] } }));
+}
+
+interface Props {
+  post: Post;
+  older?: Post;
+}
+const { post, older } = Astro.props;
+const { title, summary, date, cover, coverAlt, lang, draft } = post.data;
+const { Content } = await render(post);
+/* JPEG, because not every app that previews links reads WebP */
+const shareImage = cover && (await getImage({ src: cover, width: 1200, format: 'jpg', layout: 'none' }));
+---
+
+<Base title={`${title} - ${site.name}`} description={summary} published={date} image={shareImage?.src} noindex={draft}>
+  <article lang={lang}>
+    <header class="canvas banner">
+      <p><time datetime={date.toISOString().slice(0, 10)}>{formatDate(post)}</time>{draft && ', draft'}</p>
+      <h1 style={`view-transition-name: post-${post.id}`}>{title}</h1>
+    </header>
+    <div class="story">
+      <p class="lead">{summary}</p>
+      {cover && coverAlt && <Image src={cover} alt={coverAlt} priority />}
+      <Content />
+    </div>
+  </article>
+  <nav class="pager" aria-label="More posts">
+    <a href="/blog/">All posts</a>
+    {older && (
+      <a class="next" href={`/blog/${older.id}/`}>
+        <span>Older<strong lang={older.data.lang}>{older.data.title}</strong></span>
+      </a>
+    )}
+  </nav>
+</Base>

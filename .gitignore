@@ -26,3 +26,6 @@ pnpm-debug.log*
 # Claude Code local overrides
 .claude/settings.local.json
 .mcp.json
+
+# Local Netlify folder
+.netlify

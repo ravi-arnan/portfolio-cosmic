@@ -1,0 +1,23 @@
+---
+/* Row of white brand marks, sized by the parent's font size. */
+import * as icons from 'simple-icons';
+
+interface Props {
+  names: (keyof typeof icons)[];
+  label: string;
+}
+const { names, label } = Astro.props;
+const list = names.map((name) => icons[name] as icons.SimpleIcon);
+---
+
+<ul class="logos" aria-label={label}>
+  {
+    list.map((icon) => (
+      <li>
+        <svg viewBox="0 0 24 24" fill="currentColor" role="img" aria-label={icon.title}>
+          <path d={icon.path} />
+        </svg>
+      </li>
+    ))
+  }
+</ul>

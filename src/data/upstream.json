@@ -1,0 +1,292 @@
+[
+  {
+    "repo": "nodejs/node",
+    "prs": [
+      {
+        "title": "test: fix zipinfo non-ascii check in test-zlib-zip-interop",
+        "url": "https://github.com/nodejs/node/pull/66978"
+      },
+      {
+        "title": "doc: fix grammar and phrasing in typescript.md",
+        "url": "https://github.com/nodejs/node/pull/66977"
+      }
+    ]
+  },
+  {
+    "repo": "floci-io/floci",
+    "prs": [
+      {
+        "title": "fix(apigatewayv2): preserve trailing slash in HTTP API event path",
+        "url": "https://github.com/floci-io/floci/pull/2367"
+      },
+      {
+        "title": "fix(apigateway): preserve trailing slash in proxy event path",
+        "url": "https://github.com/floci-io/floci/pull/1863"
+      },
+      {
+        "title": "fix(dynamodb): tokenize UpdateExpression whitespace-insensitively",
+        "url": "https://github.com/floci-io/floci/pull/1862"
+      }
+    ]
+  },
+  {
+    "repo": "xerj-org/xerj",
+    "prs": [
+      {
+        "title": "feat(memory): add GET /_memory endpoint to list agent-memory namespaces",
+        "url": "https://github.com/xerj-org/xerj/pull/2022"
+      }
+    ]
+  },
+  {
+    "repo": "NixOS/nixpkgs",
+    "prs": [
+      {
+        "title": "pkgtop, psitop: restrict platforms to linux",
+        "url": "https://github.com/NixOS/nixpkgs/pull/588565"
+      },
+      {
+        "title": "lima: find virtiofsd for `mountType: virtiofs` on Linux",
+        "url": "https://github.com/NixOS/nixpkgs/pull/555286"
+      },
+      {
+        "title": "psitop, pkgtop: add ravi-arnan as maintainer",
+        "url": "https://github.com/NixOS/nixpkgs/pull/554044"
+      }
+    ]
+  },
+  {
+    "repo": "lima-vm/lima",
+    "prs": [
+      {
+        "title": "portfwdserver: relay TCP half-close from the host",
+        "url": "https://github.com/lima-vm/lima/pull/5401"
+      }
+    ]
+  },
+  {
+    "repo": "Alexays/Waybar",
+    "prs": [
+      {
+        "title": "fix(inhibitor): use a private system bus connection and reconnect when closed",
+        "url": "https://github.com/Alexays/Waybar/pull/5272"
+      }
+    ]
+  },
+  {
+    "repo": "containerd/nerdctl",
+    "prs": [
+      {
+        "title": "fix: do not require CNI plugins for compose projects that avoid CNI",
+        "url": "https://github.com/containerd/nerdctl/pull/5132"
+      }
+    ]
+  },
+  {
+    "repo": "moby/buildkit",
+    "prs": [
+      {
+        "title": "buildctl: read a valueless build-arg from the environment",
+        "url": "https://github.com/moby/buildkit/pull/7030"
+      }
+    ]
+  },
+  {
+    "repo": "zed-industries/gpui",
+    "prs": [
+      {
+        "title": "gpui_renderer_wgpu: Draw COLRv1 glyphs as text and outline-only emoji in black",
+        "url": "https://github.com/zed-industries/gpui/pull/417"
+      },
+      {
+        "title": "gpui_renderer_wgpu: Apply requested weight to variable and fallback fonts",
+        "url": "https://github.com/zed-industries/gpui/pull/359"
+      }
+    ]
+  },
+  {
+    "repo": "htop-dev/htop",
+    "prs": [
+      {
+        "title": "linux: render N/A instead of 0 for unreadable smaps metrics",
+        "url": "https://github.com/htop-dev/htop/pull/2138"
+      },
+      {
+        "title": "pcp: correct the Linux memory classes and the used memory total",
+        "url": "https://github.com/htop-dev/htop/pull/2080"
+      },
+      {
+        "title": "darwin: order the memory classes so the used ones come first",
+        "url": "https://github.com/htop-dev/htop/pull/2074"
+      },
+      {
+        "title": "linux: release CPU data when a CPU is hot-unplugged",
+        "url": "https://github.com/htop-dev/htop/pull/2064"
+      }
+    ]
+  },
+  {
+    "repo": "pimalaya/himalaya",
+    "prs": [
+      {
+        "title": "feat(search): add generic header <name> <pattern> search clause",
+        "url": "https://github.com/pimalaya/himalaya/pull/811"
+      }
+    ]
+  },
+  {
+    "repo": "void-linux/void-packages",
+    "prs": [
+      {
+        "title": "sd: update to 1.1.0.",
+        "url": "https://github.com/void-linux/void-packages/pull/63242"
+      }
+    ]
+  },
+  {
+    "repo": "nix-community/disko",
+    "prs": [
+      {
+        "title": "make-disk-image: support vmTools kernelModules with backward compatibility",
+        "url": "https://github.com/nix-community/disko/pull/1301"
+      },
+      {
+        "title": "interactive-vm: disable disko.enableConfig to avoid duplicate swapDevices",
+        "url": "https://github.com/nix-community/disko/pull/1300"
+      }
+    ]
+  },
+  {
+    "repo": "util-linux/util-linux",
+    "prs": [
+      {
+        "title": "nsenter: read --env after the credential change when needed",
+        "url": "https://github.com/util-linux/util-linux/pull/4592"
+      }
+    ]
+  },
+  {
+    "repo": "microvm-nix/microvm.nix",
+    "prs": [
+      {
+        "title": "store-disk: fail the build when blkid cannot identify the image",
+        "url": "https://github.com/microvm-nix/microvm.nix/pull/614"
+      }
+    ]
+  },
+  {
+    "repo": "containernetworking/plugins",
+    "prs": [
+      {
+        "title": "host-local: implement CNI v1.1 GC",
+        "url": "https://github.com/containernetworking/plugins/pull/1289"
+      }
+    ]
+  },
+  {
+    "repo": "ammen99/wf-recorder",
+    "prs": [
+      {
+        "title": "frame-writer: use avcodec_get_supported_config for codec formats",
+        "url": "https://github.com/ammen99/wf-recorder/pull/351"
+      }
+    ]
+  },
+  {
+    "repo": "flatpak/xdg-desktop-portal",
+    "prs": [
+      {
+        "title": "session, location: Fix XdpSession refcount leak and disconnect LocationUpdated on close",
+        "url": "https://github.com/flatpak/xdg-desktop-portal/pull/2236"
+      },
+      {
+        "title": "Don't block the main loop on peer disconnect",
+        "url": "https://github.com/flatpak/xdg-desktop-portal/pull/2108"
+      },
+      {
+        "title": "tests: Only run portal tests when the portal is built",
+        "url": "https://github.com/flatpak/xdg-desktop-portal/pull/2098"
+      }
+    ]
+  },
+  {
+    "repo": "parca-dev/parca-agent",
+    "prs": [
+      {
+        "title": "reporter: disable debuginfo uploads on auth errors",
+        "url": "https://github.com/parca-dev/parca-agent/pull/3295"
+      }
+    ]
+  },
+  {
+    "repo": "scryer-media/scryer",
+    "prs": [
+      {
+        "title": "Keep the whole hyphenated suffix when reading an anime release group",
+        "url": "https://github.com/scryer-media/scryer/pull/301"
+      }
+    ]
+  },
+  {
+    "repo": "shish/shimmie2",
+    "prs": [
+      {
+        "title": "[core] send the page, not the path, in a GET form's hidden q field",
+        "url": "https://github.com/shish/shimmie2/pull/2226"
+      }
+    ]
+  },
+  {
+    "repo": "cronie-crond/cronie",
+    "prs": [
+      {
+        "title": "anacron: reject an unusable RANDOM_DELAY instead of crashing or looping",
+        "url": "https://github.com/cronie-crond/cronie/pull/240"
+      },
+      {
+        "title": "cronnext: parse -t and -q as time_t, not int",
+        "url": "https://github.com/cronie-crond/cronie/pull/239"
+      }
+    ]
+  },
+  {
+    "repo": "IlyaP358/fluxcast",
+    "prs": [
+      {
+        "title": "fix(doctor): probe the firewalld port instead of always warning",
+        "url": "https://github.com/IlyaP358/fluxcast/pull/71"
+      },
+      {
+        "title": "feat(doctor): warn when an interface overlaps the Wi-Fi Direct subnet",
+        "url": "https://github.com/IlyaP358/fluxcast/pull/70"
+      }
+    ]
+  },
+  {
+    "repo": "prometheus-community/pro-bing",
+    "prs": [
+      {
+        "title": "docs: correct the unprivileged ping description",
+        "url": "https://github.com/prometheus-community/pro-bing/pull/225"
+      }
+    ]
+  },
+  {
+    "repo": "prometheus-community/systemd_exporter",
+    "prs": [
+      {
+        "title": "feat: add systemd_version metric",
+        "url": "https://github.com/prometheus-community/systemd_exporter/pull/221"
+      }
+    ]
+  },
+  {
+    "repo": "Nano-Collective/get-md",
+    "prs": [
+      {
+        "title": "feat: guarantee mermaid code fences survive conversion",
+        "url": "https://github.com/Nano-Collective/get-md/pull/25"
+      }
+    ]
+  }
+]

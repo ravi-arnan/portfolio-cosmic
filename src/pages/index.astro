@@ -1,49 +1,162 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Loader from '../components/Loader.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/sections/Hero.astro';
-import About from '../components/sections/About.astro';
-import Work from '../components/sections/Work.astro';
-import Contributions from '../components/sections/Contributions.astro';
-import Skills from '../components/sections/Skills.astro';
-import Education from '../components/sections/Education.astro';
-import Certifications from '../components/sections/Certifications.astro';
-import Contact from '../components/sections/Contact.astro';
-import Footer from '../components/sections/Footer.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Contributions from '../components/Contributions.astro';
+import Icon from '../components/Icon.astro';
+import Logos from '../components/Logos.astro';
+import Socials from '../components/Socials.astro';
+import Tile from '../components/Tile.astro';
+import portrait from '../assets/Ravi.png';
+import upstream from '../data/upstream.json';
+import { achievements } from '../data/achievements';
+import { certifications } from '../data/certifications';
+import { education } from '../data/education';
+import { experience } from '../data/experience';
+import { projects } from '../data/projects';
+import { site } from '../data/site';
+import { skillCategories } from '../data/skills';
+
+/* Repos arrive sorted by stars; the rest fold away */
+const REPOS_SHOWN = 9;
+const pullRequests = upstream.reduce((sum, { prs }) => sum + prs.length, 0);
+const repoGroups = [upstream.slice(0, REPOS_SHOWN), upstream.slice(REPOS_SHOWN)];
 ---
 
 <Base>
-  <Loader />
-  <Nav />
-  <!-- Persistent 3D layer: one scene choreographed across the whole page.
-       Stays empty unless the gate below passes; the hero poster shows through. -->
-  <div id="scene-root" class="pointer-events-none fixed inset-0 z-0"></div>
-  <main id="main" tabindex="-1" class="relative z-10">
-    <Hero />
-    <About />
-    <Work />
+  <section class="canvas hero" aria-label="Introduction">
+    <div class="hero-copy">
+      <h1>
+        <span class="role">{site.role}</span>
+        {site.tagline.split(' ').map((word) => <Fragment><span class="word">{word}</span>{' '}</Fragment>)}
+      </h1>
+      <p>{site.focus}</p>
+      <Logos
+        label="Tools I work with"
+        names={['siTypescript', 'siPython', 'siGo', 'siRust', 'siDocker', 'siLinux', 'siNixos']}
+      />
+      <p class="slashes">
+        <a href={site.socials.github}><Icon name="github" />ravi-arnan</a>
+        <a href={site.socials.linkedin}><Icon name="linkedin" />raviarnan</a>
+        <a href={site.socials.instagram}><Icon name="instagram" />ravi.arnan</a>
+        <span>{site.location}</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="work" class="grid" aria-labelledby="work-title">
+    <h2 id="work-title" class="sr-only">Work</h2>
+    {projects.map((project) => <Tile project={project} />)}
+  </section>
+
+  <section id="open-source" aria-labelledby="oss-title">
+    <div class="canvas banner">
+      <h2 id="oss-title">
+        {pullRequests} pull requests merged into {upstream.length} projects I don't own
+      </h2>
+      <Logos
+        label="Projects I contributed to"
+        names={['siNixos', 'siNodedotjs', 'siHtop', 'siDocker', 'siContainerd', 'siZedindustries', 'siFlatpak', 'siPrometheus', 'siVoidlinux']}
+      />
+    </div>
+    {
+      repoGroups.map((group, index) => {
+        const list = (
+          <ul class="repos">
+            {group.map(({ repo, prs }) => (
+              <li>
+                <h3>{repo}</h3>
+                {prs.map(({ title, url }) => <a href={url}>{title.replaceAll('`', '')}</a>)}
+              </li>
+            ))}
+          </ul>
+        );
+        return index === 0 ? list : (
+          <details>
+            <summary>{group.length} more projects</summary>
+            {list}
+          </details>
+        );
+      })
+    }
     <Contributions />
-    <Skills />
-    <Education />
-    <Certifications />
-    <Contact />
-  </main>
-  <Footer />
+  </section>
 
-  <script>
-    /* Capability gate for the blackhole scene. It runs before anything from
-       the 3D stack is fetched, so reduced-motion, small-screen, low-memory
-       and no-WebGL2 visitors download neither React nor three.js and keep
-       the static poster instead. */
-    const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="art portrait">
+      <Image layout="none" src={portrait} alt={`Portrait of ${site.name}`} widths={[320, 500]} sizes="(max-width: 720px) 60vw, 400px" />
+    </div>
+    <div class="bio">
+      <h2 id="about-title">{site.name}</h2>
+      <p>{site.bio}</p>
+      <p>My daily driver is {site.dailyDriver}. <a class="with-icon" href={site.cvUrl}><Icon name="file" /> Read my CV</a></p>
+    </div>
 
-    const canRunScene =
-      !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-      !matchMedia('(max-width: 767px)').matches &&
-      !(memory !== undefined && memory < 4) &&
-      !!document.createElement('canvas').getContext('webgl2');
+    <div class="facts">
+      <h3>Experience</h3>
+      <ul>
+        {experience.map((item) => (
+          <li>
+            <strong>{item.role}</strong>
+            <span>{item.company}, {item.period}</span>
+            <p>{item.detail}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="facts">
+      <h3>Recognition</h3>
+      <ul>
+        {achievements.map((item) => (
+          <li>
+            <strong>{item.title}</strong>
+            <span>{item.year}</span>
+            <p>{item.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="facts">
+      <h3>Education</h3>
+      <ul>
+        {education.map((item) => (
+          <li>
+            <strong>{item.degree}</strong>
+            <span>{item.school}, {item.period}</span>
+            <p>{item.detail}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="facts">
+      <h3>Skills</h3>
+      <ul>
+        {skillCategories.map((item) => (
+          <li>
+            <strong>{item.title}</strong>
+            <p>{item.skills.join(', ')}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="facts wide">
+      <h3>Certifications</h3>
+      <ul>
+        {certifications.map((item) => (
+          <li>
+            <strong>{item.link ? <a href={item.link}>{item.title}</a> : item.title}</strong>
+            <span>{item.issuer}, {item.date}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-    if (canRunScene) import('../components/three/mount');
-  </script>
+  <section id="contact" class="canvas contact" aria-labelledby="contact-title">
+    <div>
+      <h2 id="contact-title">Open to internships, freelance work, and security projects</h2>
+      <Socials labels />
+    </div>
+    <ContactForm />
+  </section>
 </Base>

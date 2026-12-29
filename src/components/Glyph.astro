@@ -1,0 +1,128 @@
+---
+/* White cover glyphs, one per project: flat, heavy, drawn on a 100 unit square
+   so they sit on the blue canvas like the covers in the Instagram feed. */
+import type { GlyphName } from '../data/projects';
+
+interface Props {
+  name: GlyphName;
+}
+const { name } = Astro.props;
+
+/* Arcade alien, one string per pixel row */
+const ALIEN = [
+  '..#.....#..',
+  '...#...#...',
+  '..#######..',
+  '.##.###.##.',
+  '###########',
+  '#.#######.#',
+  '#.#.....#.#',
+  '...##.##...',
+];
+const PIXEL = 8;
+const spokes = [0, 72, 144, 216, 288];
+const petals = [45, 135, 225, 315];
+---
+
+<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true" class={`glyph g-${name}`}>
+  {name === 'str8' && (
+    <g transform="translate(50 50) scale(.19) translate(-347 -350)">
+      <path d="m340 98 115 69v67l-45 23v-63l-70-42-72 42v74l187 140v123l-115 70-117-70v-68l45-23v65l72 42 70-42v-75L223 290V167z" />
+      <g class="arrow">
+        <path d="m105 449 170-90 37 28-187 100z" />
+        <path d="m367 311 138-74-15-29 100 8-50 87-15-27-122 64z" />
+      </g>
+    </g>
+  )}
+  {name === 'people' && (
+    <Fragment>
+      <g class="person">
+        <circle cx="18" cy="40" r="9.500" />
+        <path d="M3 84V71a15 15 0 0 1 18-14.700A33 33 0 0 0 17 72v12z" />
+      </g>
+      <g class="person">
+        <circle cx="50" cy="29" r="14" />
+        <path d="M26 84V72a24 24 0 0 1 48 0v12z" />
+      </g>
+      <g class="person">
+        <circle cx="82" cy="40" r="9.500" />
+        <path d="M97 84V71a15 15 0 0 0-18-14.700A33 33 0 0 1 83 72v12z" />
+      </g>
+    </Fragment>
+  )}
+  {name === 'arcade' && (
+    <path
+      shape-rendering="crispEdges"
+      d={ALIEN.flatMap((row, y) =>
+        [...row.matchAll(/#+/g)].map(
+          ({ 0: run, index }) =>
+            `M${6 + index * PIXEL} ${18 + y * PIXEL}h${run.length * PIXEL}v${PIXEL}h${-run.length * PIXEL}z`
+        )
+      ).join('')}
+    />
+  )}
+  {name === 'ring' && (
+    <Fragment>
+      <path d="M36 8h28l11 12-25 24-25-24z" />
+      <circle cx="50" cy="66" r="24" fill="none" stroke="currentColor" stroke-width="8" />
+    </Fragment>
+  )}
+  {name === 'wheel' && (
+    <Fragment>
+      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="11" />
+      {spokes.map((angle) => (
+        <path d="M44.500 48 41 16h18l-3.500 32z" transform={`rotate(${angle} 50 50)`} />
+      ))}
+      <circle cx="50" cy="50" r="10" />
+    </Fragment>
+  )}
+  {name === 'calendar' && (
+    <path
+      fill-rule="evenodd"
+      d="M26 8h10v9h28V8h10v9h16v75H10V17h16zM20 40v42h60V40zm8 8h12v11H28zm16 0h12v11H44zm16 0h12v11H60zM28 65h12v11H28zm16 0h12v11H44z"
+    />
+  )}
+  {name === 'pencil' && (
+    <path d="m66 10 24 24-10 10-24-24zM51 25l24 24-41 41H10V66zM22 69l-3 3v9h9l3-3z" fill-rule="evenodd" />
+  )}
+  {name === 't5' && (
+    <Fragment>
+      <path class="letter" d="M4 22h43v14H33v44H18V36H4z" />
+      <path class="letter" d="M54 22h38v14H68v8.500c2-.600 4.300-1 6.800-1C87 43.500 96 50.500 96 61.500 96 73.500 86.500 81 74 81c-9.500 0-16.700-3.500-21-10l10.500-8.500c2.500 3.400 5.700 5 9.800 5 4.700 0 7.900-2.400 7.900-6.200 0-3.900-3.300-6.100-8.300-6.100-3.600 0-6.600 1-9.200 2.800L54 54z" />
+    </Fragment>
+  )}
+  {name === 'section' && (
+    <text x="50" y="79" font-size="98" font-weight="600" text-anchor="middle">§</text>
+  )}
+  {name === 'prompt' && (
+    <g fill="none" stroke="currentColor" stroke-width="13">
+      <path class="chevron" d="m12 22 30 28-30 28" />
+      <path class="cursor" d="M50 81h40" />
+    </g>
+  )}
+  {name === 'rings' && (
+    /* Each ring passes over the other once, with a gap where it goes under */
+    <g fill="none" stroke="currentColor" stroke-width="10">
+      <mask id="under-top" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+        <path fill="#fff" stroke="none" d="M0 0h100v100H0z" />
+        <path stroke="#000" stroke-width="18" d="M40 50a25 25 0 0 1 50 0" />
+      </mask>
+      <mask id="under-bottom" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+        <path fill="#fff" stroke="none" d="M0 0h100v100H0z" />
+        <path stroke="#000" stroke-width="18" d="M10 50a25 25 0 0 0 50 0" />
+      </mask>
+      <circle class="left" cx="35" cy="50" r="25" mask="url(#under-top)" />
+      <circle class="right" cx="65" cy="50" r="25" mask="url(#under-bottom)" />
+    </g>
+  )}
+  {name === 'kawung' && (
+    <Fragment>
+      {petals.map((angle) => (
+        <g transform={`rotate(${angle} 50 50)`}>
+          <path fill-rule="evenodd" d="M50 43C32 33 32 8 50 0c18 8 18 33 0 43zm0-10c5-5 5-14 0-20-5 6-5 15 0 20z" />
+        </g>
+      ))}
+      <rect x="45.500" y="45.500" width="9" height="9" />
+    </Fragment>
+  )}
+</svg>

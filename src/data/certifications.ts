@@ -27,7 +27,6 @@ export const certifications: Certification[] = [
     title: 'Alibaba Cloud Certified Developer',
     issuer: 'Alibaba Cloud',
     date: 'Jul 2024',
-    link: 'https://drive.google.com/file/d/12i9spnMkRXV-cB0csPjtuwQ6VQauKqWN/view',
   },
   {
     title: 'Learn the Basics of Data Science',
@@ -51,6 +50,5 @@ export const certifications: Certification[] = [
     title: 'Tech Buddy, Certificate of Completion 2023 - 2024',
     issuer: 'Google Developer Student Club Universitas Udayana',
     date: '2024',
-    link: 'https://drive.google.com/file/d/1aJ_OZS01SjE34Q9P8DD-OknCzp-ZrYI9/view?usp=sharing',
   },
 ];

@@ -1,22 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-
-import react from '@astrojs/react';
-
-import tailwindcss from '@tailwindcss/vite';
-
 import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://raviarnan.dev',
-  integrations: [react(), sitemap()],
-
-  vite: {
-    plugins: [tailwindcss()],
-    build: {
-      // No public source maps in production: they leak original source
-      sourcemap: false
-    }
-  }
+  integrations: [sitemap()],
+  /* Photos in posts get phone and desktop sizes, whatever was uploaded */
+  image: { layout: 'constrained' },
+  markdown: { shikiConfig: { theme: 'github-light-high-contrast' } },
 });

@@ -1,17 +1,19 @@
 # CLAUDE.md
 
-Astro 6 + React 19 portfolio built around a WebGL black hole. See `README.md` for the full tech stack and file map. This file only captures the invariants worth not re-deriving.
+Astro 6 static portfolio styled after the owner's Instagram feed. See `README.md` for structure and commands. This file only captures the invariants worth not re-deriving.
 
 ## Invariants
 
-- **Content is data, not markup.** `src/data/*.ts` (`site.ts`, `projects.ts`, `skills.ts`, `certifications.ts`, `education.ts`, `achievements.ts`) is the source of truth. To change what the site says, edit the data files, not the `.astro` section components that render them.
-- **The 3D scene is not an Astro island.** `src/pages/index.astro` runs a plain-JS capability gate and only then dynamically imports `src/components/three/mount.tsx`, which calls `createRoot` itself. A `client:*` directive would ship react-dom (~180 kB) to every visitor before the gate could reject them, which defeats the point. Keep the gate ahead of the import.
-- **Scroll behavior lives in two places.** The 3D scene's scroll-driven state is `src/components/three/choreography.ts`; the Lenis + GSAP orchestration is `src/scripts/scroll.ts`. Camera/disk/starfield reactions flow through there, not through the section components.
-- **Pinned stages hide focusable content.** Scene stages fade to opacity 0 and the Work carousel slides cards off-screen while their links stay in the tab order. The `focusin` handler at the bottom of `src/scripts/scroll.ts` scrolls the page to wherever the focused element is visible. Any new pinned stage needs to fit that handler's two cases.
-- **Headless WebGL needs swiftshader flags.** Any headless Chromium run against the scene must launch with `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`, otherwise the canvas renders blank. `scripts/screenshot.mjs` (and the `/capture-scene` skill) already do this. Playwright's own browsers are not downloaded here; pass `channel: 'chrome'` to use the system Chrome.
-- **Deploy is Netlify auto-deploy on push.** `netlify.toml` builds `npm run build` into `dist`. Pushing to the repo triggers the deploy; there is no separate deploy step.
+- **Content is data, not markup.** `src/data/*` is the source of truth. To change what the site says, edit the data files, not the components.
+- **One painting.** Every blue surface is a crop of `src/assets/canvas.webp` (`.canvas` and `.art` in `global.css`). Do not add other gradients. The painting is light on the right, so keep small white text on the left or middle.
+- **Three columns everywhere**, phones included. About, the pull request list and the project pages line up with the grid's columns through `--gutter`.
+- **Tile to project page is a cross-document view transition.** `Tile.astro` and `work/[slug].astro` must use the same `view-transition-name` (the slug), so slugs have to be valid CSS identifiers.
+- **Motion is optional.** All of it lives in `styles/motion.css` (CSS, inside `prefers-reduced-motion: no-preference`) and `scripts/flow.ts` (the drifting painting, WebGL2). The page must stay complete without either. `flow.ts` refuses CPU rendering and removes itself when frames are slow; that guard is what keeps Lighthouse and weak devices fast.
+- **White text sits on moving colour.** After changing the painting, the wave strength in `flow.ts` or the hero layout, re-measure contrast on the live canvas at phone, tablet and desktop widths.
+- **Posts are Markdown in `src/content/blog/`**, validated by `src/content.config.ts` and read only through `src/data/posts.ts`, which hides drafts from builds. Never set `draft: false` for the owner.
+- **Glyphs are flat, heavy and white**, drawn on a 100 unit square in `Glyph.astro`. Each has its own hover move in `motion.css`.
+- **Two hosts, one build.** Netlify serves raviarnan.dev and deploys on push to `master`. Cloudflare Pages serves raviarnan.my.id. Security headers live in both `netlify.toml` and `public/_headers`; change them together.
 
 ## Checks
 
-- Typecheck: `npx astro check` (covers `.astro` + the typed data layer). No ESLint/Prettier config in this repo.
-- Build: `npm run build`.
+- Typecheck: `npx astro check`. Build: `npm run build`.

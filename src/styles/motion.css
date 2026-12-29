@@ -1,0 +1,238 @@
+/* Everything here is extra: without it, or in a browser that lacks
+   scroll-driven animations, the page is simply complete from the start. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Opening: the banner copy comes into focus word by word */
+  .hero .role,
+  .hero .word,
+  .hero-copy > p,
+  .hero .logos li {
+    animation: focus-in 1s var(--ease) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  .hero .word {
+    display: inline-block;
+  }
+  .hero .word:nth-of-type(2) { --i: 1; }
+  .hero .word:nth-of-type(3) { --i: 2; }
+  .hero .word:nth-of-type(4) { --i: 3; }
+  .hero .word:nth-of-type(5) { --i: 4; }
+  .hero .word:nth-of-type(6) { --i: 5; }
+  .hero-copy > p { --i: 6; }
+  .hero .logos li {
+    animation-name: pop-in;
+    animation-timing-function: var(--spring);
+  }
+  .hero .logos li:nth-child(1) { --i: 7; }
+  .hero .logos li:nth-child(2) { --i: 8; }
+  .hero .logos li:nth-child(3) { --i: 9; }
+  .hero .logos li:nth-child(4) { --i: 10; }
+  .hero .logos li:nth-child(5) { --i: 11; }
+  .hero .logos li:nth-child(6) { --i: 12; }
+  .hero .logos li:nth-child(7) { --i: 13; }
+  .hero-copy > .slashes { --i: 13; }
+  .arrived .hero * {
+    animation: none;
+  }
+
+  /* Page to page: the cover and the title travel, the rest crossfades */
+  header.bar {
+    view-transition-name: site-header;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.6s;
+    animation-timing-function: var(--ease);
+  }
+  ::view-transition-old(root) {
+    animation-duration: 0.2s;
+  }
+  ::view-transition-new(root) {
+    animation-duration: 0.5s;
+  }
+  .post-copy > p {
+    animation: rise 0.8s var(--ease) 0.15s backwards;
+  }
+  .post-copy > .lead {
+    animation-delay: 0.05s;
+  }
+
+  /* The year fills in */
+  .graph i {
+    opacity: 0;
+  }
+  .graph.live i {
+    opacity: 1;
+    animation: pop-in 0.5s var(--ease) backwards;
+    animation-delay: calc(var(--week) * 22ms);
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Blue surfaces open like an aperture as they scroll in */
+    .grid .art,
+    .portrait {
+      animation: open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    /* The first row is already in view on arrival, so it starts open */
+    .grid .tile:nth-of-type(-n + 3) .art {
+      animation: none;
+    }
+    .grid .tile:nth-of-type(3n + 2) .art {
+      animation-range: entry 12% cover 34%;
+    }
+    .grid .tile:nth-of-type(3n) .art {
+      animation-range: entry 24% cover 42%;
+    }
+    .banner,
+    .contact,
+    .shot {
+      animation: open-wide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    .portrait img {
+      animation: step-up linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 50%;
+    }
+    .shot img {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    .banner h2,
+    .contact h2,
+    .bio h2 {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+    /* The rule draws itself across before the facts are read */
+    .facts {
+      border-top-color: transparent;
+      background: linear-gradient(var(--line), var(--line)) top left / 100% 1px no-repeat;
+      animation: draw-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    /* Leaving the banner: the copy sinks behind the grid */
+    .hero-copy {
+      animation: sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 620px;
+    }
+  }
+
+  /* Each cover has its own move */
+  :is(.tile:hover, .tile:focus-visible, .play, .next:hover) {
+    .g-str8 .arrow { animation: shoot 0.9s var(--ease); }
+    .g-people .person { animation: hop 0.6s ease-out; }
+    .g-people .person:nth-child(2) { animation-delay: 0.1s; }
+    .g-people .person:nth-child(3) { animation-delay: 0.2s; }
+    .g-arcade path { animation: march 1.2s steps(1); }
+    .g-ring path { animation: gleam 0.9s var(--ease); }
+    .g-calendar path { animation: ring-out 0.8s linear; }
+    .g-pencil path { animation: scribble 1s ease-in-out; }
+    .g-t5 .letter { animation: hop 0.6s ease-out; }
+    .g-t5 .letter:nth-child(2) { animation-delay: 0.12s; }
+    .g-section text { animation: half-turn 0.9s var(--ease); }
+    .g-prompt .chevron { animation: nudge 0.5s ease-out; }
+    .g-prompt .cursor { animation: blink 0.5s steps(1) 3; }
+    .g-rings { animation: flip 0.9s var(--ease); }
+    .g-kawung { animation: bloom 1s var(--ease); }
+    .g-wheel { animation: spin 1.3s var(--ease); }
+  }
+  /* Only the parts that turn: this would also shift SVG transform attributes */
+  :is(.g-ring, .g-calendar) path,
+  .g-section text {
+    transform-box: view-box;
+    transform-origin: 50px 50px;
+  }
+}
+
+@keyframes focus-in {
+  from { opacity: 0; filter: blur(14px); transform: translateY(0.45em); }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.3); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(36px); }
+}
+@keyframes open {
+  from { clip-path: inset(22%); }
+  to { clip-path: inset(0); }
+}
+@keyframes open-wide {
+  from { clip-path: inset(0 9%); }
+  to { clip-path: inset(0); }
+}
+@keyframes step-up {
+  from { transform: translateY(24%); }
+}
+@keyframes settle {
+  from { transform: translateY(90px) scale(0.94); }
+}
+@keyframes draw-rule {
+  from { background-size: 0 1px; }
+}
+@keyframes sink {
+  to { opacity: 0.15; transform: translateY(110px); }
+}
+
+@keyframes shoot {
+  40% { opacity: 1; transform: translate(620px, -330px); }
+  41% { opacity: 0; transform: translate(620px, -330px); }
+  42% { opacity: 0; transform: translate(-620px, 330px); }
+  43% { opacity: 1; transform: translate(-620px, 330px); }
+}
+@keyframes hop {
+  40% { transform: translateY(-11px); }
+  75% { transform: translateY(2px); }
+}
+@keyframes march {
+  0%, 100% { transform: none; }
+  14% { transform: translateX(8px); }
+  28% { transform: translate(8px, 8px); }
+  42% { transform: translate(0, 8px); }
+  56% { transform: translate(-8px, 8px); }
+  70% { transform: translateX(-8px); }
+}
+@keyframes gleam {
+  35% { transform: translateY(-9px) rotate(16deg); }
+  65% { transform: translateY(-3px) rotate(-8deg); }
+}
+@keyframes spin {
+  to { transform: rotate(504deg) scale(1.07); }
+}
+@keyframes ring-out {
+  0%, 100% { transform: none; }
+  10%, 30%, 50%, 70% { transform: rotate(-7deg); }
+  20%, 40%, 60%, 80% { transform: rotate(7deg); }
+}
+@keyframes scribble {
+  20% { transform: translate(9px, 0); }
+  40% { transform: translate(-3px, 4px); }
+  60% { transform: translate(11px, 5px); }
+  80% { transform: translate(-1px, 8px); }
+}
+@keyframes half-turn {
+  to { transform: rotate(180deg); }
+}
+@keyframes nudge {
+  50% { transform: translateX(9px); }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+@keyframes flip {
+  to { transform: rotate(180deg) scale(1.07); }
+}
+@keyframes bloom {
+  45% { transform: rotate(60deg) scale(0.72); }
+  to { transform: rotate(90deg) scale(1.07); }
+}

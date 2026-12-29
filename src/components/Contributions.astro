@@ -1,0 +1,64 @@
+---
+import { site } from '../data/site';
+---
+
+<!-- Stays hidden unless the API answers, so an outage never shows a broken graph -->
+<figure class="graph" id="graph" data-user={site.githubUsername} hidden>
+  <div class="graph-scroll" role="img"><div class="graph-days"></div></div>
+  <figcaption></figcaption>
+</figure>
+
+<script>
+  interface Day {
+    date: string;
+    count: number;
+    level: number;
+  }
+
+  async function drawGraph(figure: HTMLElement) {
+    const res = await fetch(
+      `https://github-contributions-api.jogruber.de/v4/${figure.dataset.user}?y=last`
+    );
+    if (!res.ok) throw new Error(`API responded ${res.status}`);
+    const days: Day[] = (await res.json()).contributions;
+    if (!Array.isArray(days) || days.length === 0) throw new Error('Empty data');
+
+    const total = days.reduce((sum, day) => sum + day.count, 0).toLocaleString('en-US');
+    const caption = `${total} contributions on GitHub in the last 12 months`;
+    const offset = new Date(days[0].date).getUTCDay();
+    const cells = days.map((day, index) => {
+      const cell = document.createElement('i');
+      cell.dataset.level = String(day.level);
+      cell.style.setProperty('--week', String(Math.floor((index + offset) / 7)));
+      cell.title = `${day.date}: ${day.count}`;
+      return cell;
+    });
+    /* Columns are weeks, so the first day has to land on its own weekday row */
+    cells[0].style.gridRowStart = String(offset + 1);
+
+    const scroller = figure.querySelector<HTMLElement>('.graph-scroll')!;
+    scroller.setAttribute('aria-label', caption);
+    figure.querySelector('.graph-days')!.replaceChildren(...cells);
+    figure.querySelector('figcaption')!.textContent = caption;
+    figure.hidden = false;
+    /* Phones show the most recent months first */
+    scroller.scrollLeft = scroller.scrollWidth;
+    /* Keyboard users only need to land here when there is something to scroll */
+    if (scroller.scrollWidth > scroller.clientWidth) scroller.tabIndex = 0;
+    /* The year fills in week by week once it is on screen */
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        figure.classList.add('live');
+        observer.disconnect();
+      },
+      { threshold: 0.5 }
+    );
+    observer.observe(scroller);
+  }
+
+  const figure = document.getElementById('graph');
+  if (figure) {
+    drawGraph(figure).catch((error) => console.warn('[contributions] hidden:', error));
+  }
+</script>

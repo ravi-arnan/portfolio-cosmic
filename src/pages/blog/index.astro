@@ -1,0 +1,25 @@
+---
+import '../../styles/blog.css';
+import Base from '../../layouts/Base.astro';
+import { formatDate, posts } from '../../data/posts';
+import { site } from '../../data/site';
+---
+
+<Base title={`Blog - ${site.name}`} description={`Posts by ${site.name}.`}>
+  <div class="canvas banner"><h1>Blog</h1></div>
+  {posts.length === 0 && <p class="posts-empty">No posts yet.</p>}
+  <ul class="posts">
+    {posts.map((post) => (
+      <li lang={post.data.lang}>
+        <p class="when">
+          <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post)}</time>
+          {post.data.draft && <span>Draft</span>}
+        </p>
+        <a href={`/blog/${post.id}/`}>
+          <h2 style={`view-transition-name: post-${post.id}`}>{post.data.title}</h2>
+          <p>{post.data.summary}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

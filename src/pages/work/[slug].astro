@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Glyph from '../../components/Glyph.astro';
+import { projects, type Project } from '../../data/projects';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+interface Props {
+  project: Project;
+  next: Project;
+}
+const { project, next } = Astro.props;
+---
+
+<Base title={`${project.title} - ${site.name}`} description={`${project.summary}. ${project.description.split('. ')[0]}.`}>
+  <article class="post">
+    <div class="art play" style={`view-transition-name: ${project.slug}`}>
+      <Glyph name={project.glyph} />
+    </div>
+    <div class="post-copy">
+      <h1 style={`view-transition-name: ${project.slug}-title`}>{project.title}</h1>
+      <p class="lead">{project.summary}</p>
+      <p>{project.description}</p>
+      <p class="tags">{project.tags.join(', ')}</p>
+      <p class="links">
+        {project.live && <a class="with-icon" href={project.live}><Icon name="arrow" /> {new URL(project.live).hostname}</a>}
+        {project.github && <a class="with-icon" href={project.github}><Icon name="github" /> Source on GitHub</a>}
+        {project.confidential && <span>Internal product, so there is no public link or screenshot.</span>}
+      </p>
+    </div>
+    {
+      project.image && (
+        <div class="canvas shot">
+          <Image
+            layout="none"
+            src={project.image}
+            alt={`Screenshot of ${project.title}`}
+            widths={[640, 1120, 1600]}
+            sizes="(max-width: 1400px) 86vw, 1180px"
+          />
+        </div>
+      )
+    }
+    <nav class="pager" aria-label="More work">
+      <a href="/#work">All work</a>
+      <a class="next" href={`/work/${next.slug}/`}>
+        <span>
+          Next
+          <strong style={`view-transition-name: ${next.slug}-title`}>{next.title}</strong>
+        </span>
+        <span class="art" style={`view-transition-name: ${next.slug}`}><Glyph name={next.glyph} /></span>
+      </a>
+    </nav>
+  </article>
+</Base>

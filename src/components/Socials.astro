@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+interface Props {
+  /* Spell out the handles next to the icons */
+  labels?: boolean;
+}
+const { labels = false } = Astro.props;
+
+const handle = (url: string) => url.replace(/^https:\/\/(www\.)?/, '');
+const links = [
+  { icon: 'github', name: 'GitHub', url: site.socials.github, text: handle(site.socials.github) },
+  { icon: 'linkedin', name: 'LinkedIn', url: site.socials.linkedin, text: handle(site.socials.linkedin) },
+  { icon: 'instagram', name: 'Instagram', url: site.socials.instagram, text: handle(site.socials.instagram) },
+  { icon: 'mail', name: 'Email', url: `mailto:${site.email}`, text: site.email },
+] as const;
+---
+
+<ul class:list={['socials', { labelled: labels }]}>
+  {
+    links.map(({ icon, name, url, text }) => (
+      <li>
+        <a href={url} aria-label={labels ? undefined : name} title={labels ? undefined : name}>
+          <Icon name={icon} />
+          {labels && <span>{text}</span>}
+        </a>
+      </li>
+    ))
+  }
+</ul>
