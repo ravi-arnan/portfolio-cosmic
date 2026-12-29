@@ -474,6 +474,35 @@ figcaption {
 }
 /* Only small screens scroll the year. A growing cell would stretch the scroll
    area and flash a scrollbar, so cells stay put there. */
+/* The last word, cut out of white paper so the moving painting shows through:
+   screen keeps white white and turns black into a window. */
+.farewell {
+  container-type: inline-size;
+  overflow: hidden;
+  /* Trims the painting's edge, which shows as a hairline at fractional sizes */
+  clip-path: inset(1px);
+  margin: clamp(20px, 3vw, 44px) var(--gutter) 0;
+  forced-color-adjust: none;
+}
+.farewell p {
+  position: relative;
+  background: #fff;
+  color: #000;
+  mix-blend-mode: screen;
+  /* Fits "Suksma" edge to edge; a different word needs a different size */
+  font-size: 30.7cqi;
+  text-indent: -0.027em;
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  user-select: none;
+}
+.farewell span {
+  display: inline-block;
+  text-indent: 0;
+}
+
 @media (max-width: 1000px) {
   .graph-scroll {
     overflow-x: auto;
@@ -728,6 +757,14 @@ button:active {
     order: 1;
     width: 100%;
     justify-content: space-between;
+  }
+  footer .bar {
+    flex-wrap: nowrap;
+    gap: 12px;
+    font-size: 15px;
+  }
+  footer a {
+    white-space: nowrap;
   }
   .bar {
     padding-block: 6px;

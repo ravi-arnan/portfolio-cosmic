@@ -119,6 +119,15 @@
       animation-timeline: view();
       animation-range: entry 0% cover 30%;
     }
+    /* The last word climbs out of the bottom edge, letter by letter */
+    .farewell {
+      view-timeline: --farewell;
+    }
+    .farewell span {
+      animation: climb linear both;
+      animation-timeline: --farewell;
+      animation-range: entry calc(var(--i) * 7%) entry calc(60% + var(--i) * 7%);
+    }
     /* Leaving the banner: the copy sinks behind the grid */
     .hero-copy {
       animation: sink linear both;
@@ -179,6 +188,9 @@
 }
 @keyframes draw-rule {
   from { background-size: 0 1px; }
+}
+@keyframes climb {
+  from { transform: translateY(105%); }
 }
 @keyframes sink {
   to { opacity: 0.15; transform: translateY(110px); }

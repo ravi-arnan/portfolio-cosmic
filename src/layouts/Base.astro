@@ -107,9 +107,14 @@ const personSchema = {
       <Socials />
     </header>
     <main id="main" tabindex="-1"><slot /></main>
-    <footer class="bar">
-      <span>{site.location}</span>
-      <a class="with-icon" href={site.cvUrl}><Icon name="file" /> Download CV</a>
+    <footer>
+      <div class="bar">
+        <span>Thank you from {site.location}</span>
+        <a class="with-icon" href={site.cvUrl}><Icon name="file" /> Download CV</a>
+      </div>
+      <div class="canvas farewell" aria-hidden="true">
+        <p>{[...site.farewell].map((letter, i) => <span style={`--i:${i}`}>{letter}</span>)}</p>
+      </div>
     </footer>
     <script>
       import '../scripts/page';
