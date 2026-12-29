@@ -5,8 +5,10 @@
  *                            Also draws the tab and home screen icons.
  *                            Needs the site on localhost:4321 and CHROME set to
  *                            a Chrome binary, e.g. CHROME=$(which google-chrome).
+ * `node scripts/art.mjs covers`  draws a share card per project into public/og/.
+ *                            Same needs as og. Run it after adding a project.
  */
-import { writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
 
@@ -120,4 +122,33 @@ async function photograph() {
   console.log('og.png and icons written');
 }
 
-await (process.argv[2] === 'og' ? photograph() : paint());
+async function covers() {
+  const { chromium } = await import('playwright');
+  const browser = await chromium.launch({ executablePath: process.env.CHROME });
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
+  await page.goto('http://localhost:4321/');
+  const links = await page.$$eval('.tile', (tiles) => tiles.map((tile) => tile.href));
+  await mkdir(`${root}public/og`, { recursive: true });
+  for (const link of links) {
+    await page.goto(link);
+    await page.evaluate(() => {
+      const text = (selector) => document.querySelector(selector).outerHTML;
+      document.body.innerHTML = `<div class="canvas card">
+        <div>${text('.bar .name')}${text('.post h1')}${text('.post .lead')}</div>${text('.glyph')}</div>`;
+    });
+    await page.addStyleTag({
+      content: `.card { position: fixed; inset: 0; display: grid; grid-template-columns: 1fr 330px; align-items: center; gap: 60px; padding: 0 100px }
+        .card .name { font: 600 30px 'HK Grotesk'; color: #fff; text-decoration: none }
+        .card h1 { margin: 14px 0 18px; font-size: 92px; line-height: 1.02 }
+        .card .lead { font-size: 32px; line-height: 1.3; color: #fff }
+        .card .glyph { width: 330px }`,
+    });
+    await page.evaluate(() => document.fonts.ready);
+    const slug = new URL(link).pathname.split('/')[2];
+    await sharp(await page.screenshot()).jpeg({ quality: 86, mozjpeg: true }).toFile(`${root}public/og/${slug}.jpg`);
+  }
+  await browser.close();
+  console.log(`${links.length} share cards written`);
+}
+
+await ({ og: photograph, covers }[process.argv[2]] ?? paint)();

@@ -34,6 +34,7 @@ src/
 
 To add a project, add an entry to `projects.ts` and draw its glyph in
 `Glyph.astro` on a 100 unit square. The page at `/work/<slug>/` is generated.
+Then run `node scripts/art.mjs covers` for its share card.
 
 ## Writing a post
 
@@ -69,6 +70,7 @@ WebP, not HEIC. The Blog link in the header appears with the first published pos
 | `npx astro check`         | Typecheck                                           |
 | `node scripts/art.mjs`    | Repaint the blue canvas, `src/assets/canvas.webp`   |
 | `node scripts/art.mjs og` | Regenerate the share card and icons (see the script)  |
+| `node scripts/art.mjs covers` | Regenerate the share card of every project      |
 
 Requires Node `>=22.12.0`.
 

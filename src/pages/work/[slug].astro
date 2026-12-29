@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
@@ -18,9 +19,24 @@ interface Props {
   next: Project;
 }
 const { project, next } = Astro.props;
+/* Drawn by `node scripts/art.mjs covers`; without one the site's card is used */
+const card = `/og/${project.slug}.jpg`;
+const schema = {
+  '@type': 'CreativeWork',
+  name: project.title,
+  abstract: project.summary,
+  description: project.description,
+  keywords: project.tags.join(', '),
+  sameAs: [project.live, project.github].filter(Boolean),
+};
 ---
 
-<Base title={`${project.title} - ${site.name}`} description={`${project.summary}. ${project.description.split('. ')[0]}.`}>
+<Base
+  title={`${project.title} - ${site.name}`}
+  description={`${project.summary}. ${project.description.split('. ')[0]}.`}
+  image={existsSync(`public${card}`) ? card : undefined}
+  schema={schema}
+>
   <article class="post">
     <div class="art play" style={`view-transition-name: ${project.slug}`}>
       <Glyph name={project.glyph} />

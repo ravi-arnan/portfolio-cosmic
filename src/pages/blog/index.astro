@@ -5,7 +5,7 @@ import { formatDate, posts } from '../../data/posts';
 import { site } from '../../data/site';
 ---
 
-<Base title={`Blog - ${site.name}`} description={`Posts by ${site.name}.`}>
+<Base title={`Blog - ${site.name}`} description={`Posts by ${site.name}.`} noindex={posts.length === 0}>
   <div class="canvas banner"><h1>Blog</h1></div>
   {posts.length === 0 && <p class="posts-empty">No posts yet.</p>}
   <ul class="posts">
