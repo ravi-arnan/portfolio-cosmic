@@ -38,6 +38,8 @@
   box-sizing: border-box;
 }
 html {
+  /* 100vw includes the scrollbar, so the full-width header runs under it */
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font: 400 17px/1.55 'HK Grotesk', sans-serif;
@@ -133,18 +135,31 @@ main:focus {
   background: var(--paper);
 }
 header.bar {
+  --bleed: calc(50vw - 50%);
   position: sticky;
   z-index: 2;
   top: 0;
+  /* The bar spans the window while its contents stay on the page's columns */
+  margin-inline: calc(var(--bleed) * -1);
+  padding-inline: calc(var(--bleed) + var(--gutter));
+  border-bottom: 1px solid transparent;
+  transition: translate 0.45s var(--ease), border-color 0.3s;
+}
+header.bar.scrolled {
+  border-bottom-color: rgb(3 22 60 / 0.16);
+}
+/* Away while reading down, back on the way up or when tabbed into */
+header.bar.away:not(:has(:focus-visible)) {
+  translate: 0 -100%;
 }
 /* Frosted glass: the page blurs away under the header instead of being cut off.
    Stays solid where blur is missing or the reader asked for less transparency. */
 @media not (prefers-reduced-transparency: reduce) {
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     header.bar {
-      background: rgb(255 255 255 / 0.74);
-      -webkit-backdrop-filter: blur(20px) saturate(1.8);
-      backdrop-filter: blur(20px) saturate(1.8);
+      background: rgb(255 255 255 / 0.84);
+      -webkit-backdrop-filter: blur(24px) saturate(1.3);
+      backdrop-filter: blur(24px) saturate(1.3);
     }
   }
 }
