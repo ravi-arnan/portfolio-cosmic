@@ -89,7 +89,7 @@ const repoGroups = [upstream.slice(0, REPOS_SHOWN), upstream.slice(REPOS_SHOWN)]
     <div class="bio">
       <h2 id="about-title">{site.name}</h2>
       <p>{site.bio}</p>
-      <p>My daily driver is {site.dailyDriver}. <a class="with-icon" href={site.cvUrl}><Icon name="file" /> Read my CV</a></p>
+      <p>My daily driver is <a href={site.dailyDriver.url}>{site.dailyDriver.name}</a>. <a class="with-icon" href={site.cvUrl}><Icon name="file" /> Read my CV</a></p>
     </div>
 
     <div class="facts">

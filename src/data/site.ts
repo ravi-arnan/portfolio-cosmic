@@ -7,7 +7,7 @@ export const site = {
   location: 'Denpasar, Bali',
   email: 'raviarnankeren@gmail.com',
   cvUrl: '/cv.pdf',
-  dailyDriver: 'NixOS',
+  dailyDriver: { name: 'NixOS', url: 'https://nixos.org' },
   githubUsername: 'ravi-arnan',
   socials: {
     github: 'https://github.com/ravi-arnan',
