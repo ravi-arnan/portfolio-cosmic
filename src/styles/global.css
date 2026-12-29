@@ -143,14 +143,10 @@ header.bar {
   margin-inline: calc(var(--bleed) * -1);
   padding-inline: calc(var(--bleed) + var(--gutter));
   border-bottom: 1px solid transparent;
-  transition: translate 0.45s var(--ease), border-color 0.3s;
+  transition: border-color 0.3s;
 }
 header.bar.scrolled {
   border-bottom-color: rgb(3 22 60 / 0.16);
-}
-/* Away while reading down, back on the way up or when tabbed into */
-header.bar.away:not(:has(:focus-visible)) {
-  translate: 0 -100%;
 }
 .bar .name {
   font-weight: 600;
