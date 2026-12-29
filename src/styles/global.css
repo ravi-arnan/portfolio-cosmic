@@ -132,9 +132,6 @@ main:focus {
   padding: 12px var(--gutter);
   background: var(--paper);
 }
-footer .with-icon {
-  margin-left: auto;
-}
 header.bar {
   position: sticky;
   z-index: 2;

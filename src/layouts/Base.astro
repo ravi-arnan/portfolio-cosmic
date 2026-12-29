@@ -108,9 +108,8 @@ const personSchema = {
     </header>
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="bar">
-      <span>{site.name}</span>
+      <span>{site.location}</span>
       <a class="with-icon" href={site.cvUrl}><Icon name="file" /> Download CV</a>
-      <Socials />
     </footer>
     <script>
       import '../scripts/page';
