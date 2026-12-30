@@ -9,6 +9,7 @@ import { site } from '../data/site';
 import { education } from '../data/education';
 import { experience } from '../data/experience';
 import { posts } from '../data/posts';
+import Analytics from '@vercel/analytics/astro';
 import { skillCategories } from '../data/skills';
 
 interface Props {
@@ -62,6 +63,8 @@ const pageSchema = schema && {
   ...schema,
 };
 const graph = { '@context': 'https://schema.org', '@graph': [personSchema, pageSchema].filter(Boolean) };
+/* Vercel sets VERCEL=1 during builds; skip on the Cloudflare Pages mirror to avoid 404s */
+const isVercel = process.env.VERCEL === '1';
 ---
 
 <!doctype html>
@@ -136,5 +139,6 @@ const graph = { '@context': 'https://schema.org', '@graph': [personSchema, pageS
       import '../scripts/page';
       import '../scripts/flow';
     </script>
+    {isVercel && <Analytics />}
   </body>
 </html>
