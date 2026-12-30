@@ -76,7 +76,7 @@ Requires Node `>=22.12.0`.
 
 ## Deployment
 
-- `raviarnan.dev`: Netlify, builds on push to `master` (`netlify.toml`).
+- `raviarnan.dev`: Vercel (`vercel.json`, headers also mirrored in `public/_headers`).
 - `raviarnan.my.id`: Cloudflare Pages project `raviarnan` (`wrangler.jsonc`,
   headers in `public/_headers`).
 

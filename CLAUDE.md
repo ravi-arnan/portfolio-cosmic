@@ -12,7 +12,7 @@ Astro 6 static portfolio styled after the owner's Instagram feed. See `README.md
 - **White text sits on moving colour.** After changing the painting, the wave strength in `flow.ts` or the hero layout, re-measure contrast on the live canvas at phone, tablet and desktop widths.
 - **Posts are Markdown in `src/content/blog/`**, validated by `src/content.config.ts` and read only through `src/data/posts.ts`, which hides drafts from builds. Never set `draft: false` for the owner.
 - **Glyphs are flat, heavy and white**, drawn on a 100 unit square in `Glyph.astro`. Each has its own hover move in `motion.css`.
-- **Two hosts, one build.** Netlify serves raviarnan.dev and deploys on push to `master`. Cloudflare Pages serves raviarnan.my.id. Security headers live in both `netlify.toml` and `public/_headers`; change them together.
+- **Two hosts, one build.** Vercel serves raviarnan.dev (`vercel.json`). Cloudflare Pages serves raviarnan.my.id. Security headers live in both `vercel.json` and `public/_headers`; change them together.
 
 ## Checks
 
